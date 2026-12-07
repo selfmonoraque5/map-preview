@@ -37,13 +37,13 @@ Options > Mods > Map Preview > **Config**. Each button steps through its values.
 
 ## Install
 
-Made for Horizon **Nightly 2026-11-22 · f1bb66f**.
+Made for Horizon **Nightly 2026-12-06 · 11cd443**.
 It patches the game, so it builds only on that exact Horizon build: if the launcher lists it as
 **Left out**, switch your instance to that Nightly, or wait for the version made for yours.
 
 From GitHub:
 
-1. Download `map_preview-2.0.5.hmod` from the [latest release](https://github.com/selfmonoraque5/map-preview/releases/latest).
+1. Download the `map_preview-….hmod` file from the [latest release](https://github.com/selfmonoraque5/map-preview/releases/latest).
 2. Put it in the `horizon-native-mods` folder of your game folder, not in `mods`. On Windows that is
    `%APPDATA%\horizon\horizon-native-mods`.
 3. In the launcher, open the Mods page and click **Build** (the first build downloads the mod SDK and takes a few
