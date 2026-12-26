@@ -1188,17 +1188,12 @@ pub fn sync_maps(
 
 /// Caches map pictures synchronously without running GPU uploads yet (the next
 /// tick flushes any pending dynamic texture creates).
+/// Only `sync_maps` evicts old maps: it can free their textures too.
 pub fn set_maps(palette: impl FnOnce() -> Vec<u32>, maps: Vec<(i32, Option<MapPicture>)>) {
     let palette = STATE.with_borrow(|s| s.palette.is_empty()).then(palette);
     STATE.with_borrow_mut(|s| {
         if let Some(palette) = palette {
             s.palette = palette;
-        }
-        if s.maps.len() > 512 {
-            let keep: HashSet<i32> = maps.iter().map(|(id, _)| *id).collect();
-            s.maps.retain(|id, _| keep.contains(id));
-            s.slot_cache.retain(|(id, _), _| keep.contains(id));
-            s.pending_uploads.retain(|id| keep.contains(id));
         }
         for (id, pic) in maps {
             let Some(pic) = pic else {
@@ -1752,6 +1747,29 @@ mod tests {
         mark_map_uploaded(102);
         assert_eq!(sync_maps(Vec::new, vec![(102, None)]), vec![MapTexAction::Free { id: 102 }]);
         assert!(!has_map_texture(102));
+    }
+
+    #[test]
+    fn evicted_maps_free_their_textures_and_upload_again() {
+        let pic = |c: u8| Some(MapPicture { colors: map(|_, _| c), locked: false });
+        let _ = clear_maps();
+        for action in sync_maps(|| PALETTE.to_vec(), (1..=512).map(|id| (id, pic(6))).collect()) {
+            if let MapTexAction::Create { id, .. } = action {
+                mark_map_uploaded(id);
+            }
+        }
+        // Two new maps drawn in one frame go past the limit; the tick evicts the rest.
+        set_maps(Vec::new, vec![(1001, pic(6))]);
+        set_maps(Vec::new, vec![(1002, pic(6))]);
+        let actions = sync_maps(Vec::new, vec![(1001, pic(6)), (1002, pic(6))]);
+        let freed = actions.iter().filter(|a| matches!(a, MapTexAction::Free { .. })).count();
+        assert_eq!(freed, 512);
+        assert!(!has_map_texture(1));
+        // Map 1 changed meanwhile: drawn again, its new picture is uploaded.
+        set_maps(Vec::new, vec![(1, pic(10))]);
+        let actions = sync_maps(Vec::new, vec![(1, pic(10))]);
+        assert!(matches!(actions[..], [MapTexAction::Create { id: 1, .. }]));
+        let _ = clear_maps();
     }
 
     #[test]
