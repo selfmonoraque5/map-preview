@@ -37,7 +37,7 @@ Options > Mods > Map Preview > **Config**. Each button steps through its values.
 
 ## Install
 
-Made for Horizon **Nightly 2026-12-23 · fe2aeab** (Minecraft 26.4). Since 2.0.10 it uses only Horizon's mod API and no
+Made for Horizon **Nightly 2026-12-25 · 0342a42** (Minecraft 26.4). Since 2.0.10 it uses only Horizon's mod API and no
 longer patches the game, so it carries over to later Nightlies by itself while the API items it uses stay the same.
 
 From GitHub:
@@ -91,7 +91,7 @@ Inspired by [Map Tooltip](https://modrinth.com/mod/map-tooltip) by VendoAU and
 [Map In Slot](https://modrinth.com/mod/map-in-slot) by Crec0. Map Preview is written from scratch for Horizon and
 contains none of their code or assets; it is not made or endorsed by them.
 
-Item map overlays and rotation rendering layout designed and contributed by [FitchWorks](https://github.com/FitchWorks).
+Item map overlays, rotation rendering layout and drawing with GPU textures designed and contributed by [FitchWorks](https://github.com/FitchWorks).
 
 ## License
 
