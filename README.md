@@ -37,7 +37,7 @@ Options > Mods > Map Preview > **Config**. Each button steps through its values.
 
 ## Install
 
-Made for Horizon **Nightly 2026-12-25 · 0342a42** (Minecraft 26.4). Since 2.0.10 it uses only Horizon's mod API and no
+Made for Horizon **Nightly 2026-12-30 · 66610a2** (Minecraft 26.4). Since 2.0.10 it uses only Horizon's mod API and no
 longer patches the game, so it carries over to later Nightlies by itself while the API items it uses stay the same.
 
 From GitHub:
